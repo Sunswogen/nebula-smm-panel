@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Analyzer & Product Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Skin Analyzer</h1>
+            <p class="subtitle">AI-Powered Skin Analysis & Personalized Product Recommendations</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📷</div>
+                    <h3>Upload Your Selfie</h3>
+                    <p>Click or drag and drop your face image here</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <button class="btn-primary" onclick="document.getElementById('imageInput').click()">
+                        Choose Image
+                    </button>
+                </div>
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="imagePreview" src="" alt="Preview">
+                    <button class="btn-secondary" onclick="resetUpload()">Change Image</button>
+                </div>
+            </section>
+
+            <section class="analyze-section" id="analyzeSection" style="display: none;">
+                <button class="btn-analyze" id="analyzeBtn" onclick="analyzeSkin()">
+                    🔍 Analyze My Skin
+                </button>
+            </section>
+
+            <section class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing your skin...</p>
+            </section>
+
+            <section class="results" id="results" style="display: none;">
+                <h2>Your Skin Analysis Results</h2>
+                
+                <div class="analysis-grid">
+                    <div class="card skin-type-card">
+                        <h3>🎯 Skin Type</h3>
+                        <div class="skin-type-display" id="skinTypeDisplay">-</div>
+                    </div>
+
+                    <div class="card metrics-card">
+                        <h3>📊 Skin Metrics</h3>
+                        <div class="metrics-grid" id="metricsGrid">
+                            <!-- Metrics will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="card concerns-card">
+                        <h3>⚠️ Detected Concerns</h3>
+                        <div class="concerns-list" id="concernsList">
+                            <!-- Concerns will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendations-section">
+                    <h2>💄 Recommended Products</h2>
+                    
+                    <div class="products-tabs">
+                        <button class="tab-btn active" onclick="switchTab('skinType')">For Your Skin Type</button>
+                        <button class="tab-btn" onclick="switchTab('concerns')">For Your Concerns</button>
+                    </div>
+
+                    <div class="products-grid" id="skinTypeProducts">
+                        <!-- Skin type products will be populated here -->
+                    </div>
+
+                    <div class="products-grid" id="concernProducts" style="display: none;">
+                        <!-- Concern products will be populated here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2024 Skin Analyzer App | For educational purposes only</p>
+            <p class="disclaimer">Results are AI-generated estimates. Consult a dermatologist for professional advice.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
